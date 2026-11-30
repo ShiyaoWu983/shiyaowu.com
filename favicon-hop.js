@@ -32,12 +32,12 @@
     if (ms < H2 - 100) { const h = hop(t - H1 / 1000); return { ...h, bar: h.sw }; }   // i → ī
     const h = hop(t - H2 / 1000); return { ...h, bar: 1 - h.sw };                       // ī → i
   }
-  let last = '';
-  function draw() {
-    const s = state(Date.now() % LOOP);
-    const key = [s.y, s.sx, s.sy, s.bar, dark.matches].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
-    if (key === last) return; last = key;
-    const ink = dark.matches ? '#F3F3F3' : '#111111', ground = dark.matches ? '#111111' : '#F3F3F3';
+  // Frames are drawn once and reused: the loop is cut into fixed steps, and each step's image is kept,
+  // so the browser only ever sees a small, fixed set of icons (no build-up of memory over hours).
+  const STEP = 100, cache = {}; let last = '';
+  function render(i, isDark) {
+    const s = state(i * STEP);
+    const ink = isDark ? '#F3F3F3' : '#111111', ground = isDark ? '#111111' : '#F3F3F3';
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, SZ, SZ);
     cx.fillStyle = ink; cx.beginPath(); cx.roundRect(0, 0, SZ, SZ, 14); cx.fill();
     // letter: squash and hop around the bottom centre, then the font's own coordinates
@@ -47,7 +47,12 @@
     const d = 1 - s.bar;
     if (d > 0.001) { cx.save(); cx.globalAlpha = d; cx.translate(259, 1419); cx.scale(.4 + .6 * d, .4 + .6 * d); cx.translate(-259, -1419); cx.fill(DOT); cx.restore(); }
     if (s.bar > 0.001) { cx.save(); cx.globalAlpha = s.bar; cx.translate(259, 0); cx.scale(.2 + .8 * s.bar, 1); cx.translate(-259, 0); cx.fill(BAR); cx.restore(); }
-    link.href = cv.toDataURL('image/png');
+    return cv.toDataURL('image/png');
   }
-  draw(); setInterval(draw, 50);
+  function draw() {
+    const i = Math.floor((Date.now() % LOOP) / STEP), isDark = dark.matches, k = (isDark ? 'd' : 'l') + i;
+    const url = cache[k] || (cache[k] = render(i, isDark));
+    if (url !== last) { link.href = url; last = url; }   // identical frames (the pauses) are not re-sent
+  }
+  draw(); setInterval(draw, STEP);
 })();
