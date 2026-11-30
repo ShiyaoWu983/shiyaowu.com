@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Shiyao Wu</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<style>
+/* 404: same frame as the rest of the site (grey ground, Inter, header), with the ī tile hopping */
+:root { --bg: #F3F3F3; --fg: #000000; --muted: #8C8C8C; --frame: 24px; --sans: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 15px; font-weight: 400; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .45; }
+.site-bar { display: grid; grid-template-columns: 1fr auto auto auto; gap: 0 clamp(24px, 9vw, 160px); align-items: baseline;
+  padding: 16px var(--frame); font-size: 19px; font-weight: 500; line-height: 1.3; }
+.bar-name { white-space: nowrap; }
+main { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--frame); align-content: center;
+  padding: 48px var(--frame) 64px; }
+.nf { grid-column: 1 / span 3; display: flex; flex-direction: column; gap: 14px; }
+.tile { width: 96px; height: 96px; margin-bottom: 26px; }
+.tile g { transform-box: view-box; transform-origin: 32px 51.5px; animation: hop 2.8s cubic-bezier(.3,1.6,.5,1) infinite; }
+@keyframes hop { 0%, 40%, 100% { transform: none; } 8% { transform: scale(1.08, .86); } 20% { transform: translateY(-7px) scale(.96, 1.06); } 30% { transform: none; } 34% { transform: scale(1.05, .92); } }
+@media (prefers-reduced-motion: reduce) { .tile g { animation: none; } }
+.code { margin: 0; color: var(--muted); }
+h1 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.nf p { margin: 0; max-width: 34em; }
+.go { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; font-weight: 500; }
+.contact { grid-column: 5 / span 2; align-self: end; border-top: 1px solid var(--fg); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.contact h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.contact li { list-style: none; display: grid; grid-template-columns: 6.5em 1fr; }
+.contact ul { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.contact .k { color: var(--muted); }
+footer { display: flex; justify-content: space-between; padding: 24px var(--frame); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; row-gap: 56px; align-content: start; padding-top: 64px; }
+  .nf, .contact { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  body, .nf p, h1, .contact h2 { font-size: 13px; }
+  .site-bar { grid-template-columns: 1fr auto auto auto; gap: 0 12px; font-size: 16px; }
+  .site-bar a { white-space: nowrap; }
+  .tile { width: 72px; height: 72px; }
+}
+</style>
+
+<header class="site-bar">
+  <div class="bar-id"><a class="bar-name" href="/">SHIYAO WU</a></div>
+  <a href="/archive.html">Works</a>
+  <a href="/playground.html">Playground</a>
+  <a href="/about.html">About Me</a>
+</header>
+
+<main>
+  <section class="nf">
+    <svg class="tile" viewBox="0 0 64 64" role="img" aria-label="ī">
+      <rect width="64" height="64" rx="14" fill="#111111"/>
+      <g><path fill="#F3F3F3" transform="translate(25.677 51.5) scale(0.024414 -0.024414)" d="M148 0V1118H368V0ZM540 1498V1340H-22V1498Z"/></g>
+    </svg>
+    <p class="code">404</p>
+    <h1>This page didn’t come together.</h1>
+    <p>The link may be broken, or the page has moved. Everything else is still&nbsp;here.</p>
+    <nav class="go" aria-label="Where to go next">
+      <a href="/">← Back to homepage</a>
+      <a href="/archive.html">See all works →</a>
+    </nav>
+  </section>
+
+  <section class="contact" aria-labelledby="ct">
+    <h2 id="ct">Still can’t find it? Get in touch.</h2>
+    <ul>
+      <li><span class="k">Email</span><a href="mailto:shiyaowu.design@gmail.com">shiyaowu.design@gmail.com</a></li>
+      <li><span class="k">Resume</span><a href="https://drive.google.com/file/d/1DCNxkxx9Et9LrFZ_3hyn5T2jjQgKeMVE/view?usp=sharing" target="_blank" rel="noopener">View PDF ↗</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/shiyao-wu-design/" target="_blank" rel="noopener">Shiyao Wu ↗</a></li>
+      <li><span class="k">Instagram</span><a href="https://www.instagram.com/shiyao.design/" target="_blank" rel="noopener">@shiyao.design ↗</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><span>© 2026 Shiyao Wu</span><span>Los Angeles</span></footer>
+
+<script src="/logo.js" defer></script>
+</html>
